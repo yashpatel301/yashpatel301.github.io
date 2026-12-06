@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Optional: common dev artifacts (uncomment if you use them)
+# node_modules/
+# *.log
+# .env
+# .env.local

@@ -3,458 +3,396 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yash Patel | Data Scientist</title>
-    <meta name="description" content="Data Scientist specializing in machine learning, NLP, computer vision, and production AI systems.">
+    <title>Yash Patel | AI Engineer &amp; Data Scientist</title>
+    <meta name="description" content="Yash Patel is an AI engineer and data scientist in the Bay Area working on computer vision, LLM agents and data pipelines.">
+    <meta property="og:title" content="Yash Patel | AI Engineer &amp; Data Scientist">
+    <meta property="og:description" content="AI engineer and data scientist working on computer vision, LLM agents and data pipelines.">
+    <meta property="og:image" content="images/web/yash.jpg">
+    <meta name="theme-color" content="#09090b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Apply the saved theme before first paint to avoid a flash.
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    </script>
     <script src="https://kit.fontawesome.com/8b253e31f3.js" crossorigin="anonymous"></script>
     <script src="script.js" defer></script>
 </head>
 <body>
-    <nav id="navbar">
-        <div class="nav-container">
-            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#header" class="nav-link active">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li>
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                        <i class="fas fa-moon"></i>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <main class="bento" id="top">
+
+        <!-- ============ INTRO ============ -->
+        <section class="tile t-intro" aria-label="Introduction">
+            <div class="intro-head">
+                <img src="images/web/yash.jpg" alt="" class="avatar">
+                <div>
+                    <p class="intro-hi">Yash Patel</p>
+                    <p class="muted">AI Engineer &amp; Data Scientist</p>
+                </div>
+            </div>
+            <h1 class="intro-title">I build AI systems, <span class="grad">from the data pipeline to the deployed model.</span></h1>
+            <p class="muted intro-copy">
+                I like knowing where my data comes from, why a model works, and how it holds up once it's in production.
+                I'm experienced in taking vision and language models from raw data to production on AWS, along with the pipelines, CI/CD and monitoring that keep them running.
+            </p>
+            <div class="intro-actions">
+                <a href="#contact" class="btn btn-primary">Let's talk</a>
+                <a href="Yash_Arvindkumar_Patel-Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i> Resume</a>
+            </div>
+        </section>
+
+        <!-- ============ PHOTO ============ -->
+        <figure class="tile t-photo">
+            <img src="images/web/yash.jpg" alt="Portrait of Yash Patel" loading="eager">
+            <figcaption><span>Yash Patel</span><span class="mono">MS CS, DePaul 2025</span></figcaption>
+        </figure>
+
+        <!-- ============ SOCIAL ============ -->
+        <nav class="tile t-social" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/yashpatel0301/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/yashpatel301" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.kaggle.com/yashp301" target="_blank" rel="noopener" aria-label="Kaggle" data-tip="Kaggle"><i class="fab fa-kaggle"></i></a>
+            <a href="mailto:yasharvindpatel2000@gmail.com" aria-label="Email" data-tip="Email"><i class="fas fa-envelope"></i></a>
+        </nav>
+
+        <!-- ============ CLOCK ============ -->
+        <section class="tile t-clock" aria-label="Local time">
+            <p class="label">Local time</p>
+            <p class="clock mono" id="clock">--:--</p>
+            <p class="muted small"><i class="fas fa-location-dot"></i> Bay Area, California</p>
+        </section>
+
+        <!-- ============ EXPERIENCE ============ -->
+        <section class="tile t-exp" aria-label="Experience" id="experience">
+            <div class="tile-head">
+                <div>
+                    <p class="label">Experience</p>
+                    <h2>Where I've worked</h2>
+                </div>
+                <span class="chip mono">4+ yrs</span>
+            </div>
+            <ol class="roles">
+                <li class="role is-open">
+                    <button class="role-btn" aria-expanded="true">
+                        <span class="role-dot"></span>
+                        <span class="role-main"><strong>Data Scientist</strong><span>Grazen AI, Bay Area</span></span>
+                        <span class="role-date mono">Oct 2025 - Present</span>
                     </button>
+                    <div class="role-body"><div>
+                        <ul>
+                            <li>Lead object detection (SAM3, RF-DETR), vision LM and OCR pipelines, from data collection and fine-tuning with Hugging Face Transformers to deployment on AWS. Detection accuracy went up and inference latency came down.</li>
+                            <li>Built the FastAPI SaaS backend in Docker with RTSP/RTMP streaming and an LLM agent system, and set up CI/CD on AWS for 24/7 availability and faster deploys.</li>
+                            <li>Added logging, monitoring and alerting for the deployed models, so inference performance and system health are visible in real time.</li>
+                        </ul>
+                        <p class="tags"><span>SAM3</span><span>RF-DETR</span><span>VLM</span><span>OCR</span><span>Hugging Face</span><span>FastAPI</span><span>AWS</span><span>CI/CD</span></p>
+                    </div></div>
                 </li>
+                <li class="role">
+                    <button class="role-btn" aria-expanded="false">
+                        <span class="role-dot"></span>
+                        <span class="role-main"><strong>Data Scientist</strong><span>Orbe360, Bay Area</span></span>
+                        <span class="role-date mono">May 2025 - Dec 2025</span>
+                    </button>
+                    <div class="role-body"><div>
+                        <ul>
+                            <li>Built Python pipelines that pulled mined sources and scraped financial documents into PostgreSQL, giving analytics faster access to the data.</li>
+                            <li>Built agent chatbot workflows on the ORBE platform and fine-tuned LLMs with TensorFlow, shipped through CI/CD. Answers to user queries got more accurate.</li>
+                            <li>Designed ingestion workflows with schema enforcement and transformation checks, so the data feeding LLM fine-tuning stayed clean and traceable.</li>
+                        </ul>
+                        <p class="tags"><span>ETL</span><span>PostgreSQL</span><span>LLM fine-tuning</span><span>Agents</span><span>TensorFlow</span><span>Data quality</span></p>
+                    </div></div>
+                </li>
+                <li class="role">
+                    <button class="role-btn" aria-expanded="false">
+                        <span class="role-dot"></span>
+                        <span class="role-main"><strong>Data Science Intern</strong><span>IQM Corporation, New York</span></span>
+                        <span class="role-date mono">Jun 2024 - Aug 2024</span>
+                    </button>
+                    <div class="role-body"><div>
+                        <ul>
+                            <li>Built a query resolver chatbot with LangChain on AWS QuickSight so non-technical teams could ask questions of the database.</li>
+                            <li>Reached 88+ BLEU on SQL generation and database retrieval.</li>
+                        </ul>
+                        <p class="tags"><span>LangChain</span><span>Text-to-SQL</span><span>QuickSight</span><span>AWS</span></p>
+                    </div></div>
+                </li>
+                <li class="role">
+                    <button class="role-btn" aria-expanded="false">
+                        <span class="role-dot"></span>
+                        <span class="role-main"><strong>Research Assistant</strong><span>DePaul University, Illinois</span></span>
+                        <span class="role-date mono">Apr 2024 - Jun 2024</span>
+                    </button>
+                    <div class="role-body"><div>
+                        <ul>
+                            <li>Used a reinforcement learning model to improve how computation tasks get allocated across distributed networks.</li>
+                            <li>Made processing times more reliable for thousands of concurrent connections.</li>
+                        </ul>
+                        <p class="tags"><span>RL</span><span>Distributed systems</span><span>Optimization</span><span>Python</span></p>
+                    </div></div>
+                </li>
+                <li class="role">
+                    <button class="role-btn" aria-expanded="false">
+                        <span class="role-dot"></span>
+                        <span class="role-main"><strong>Data Scientist</strong><span>IQM Corporation, India</span></span>
+                        <span class="role-date mono">Jan 2022 - Jul 2023</span>
+                    </button>
+                    <div class="role-body"><div>
+                        <ul>
+                            <li>Mapped 100K to 150K URL views to viewer IDs using cosine similarity.</li>
+                            <li>Built keyword APIs and a BERT URL classifier that handled about 6.5K URLs every 12 hours.</li>
+                        </ul>
+                        <p class="tags"><span>BERT</span><span>NLP</span><span>Similarity search</span><span>APIs</span></p>
+                    </div></div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ STACK ============ -->
+        <section class="tile t-stack" aria-label="Tech stack">
+            <p class="label">Tools</p>
+            <h2>Stack I use</h2>
+            <ul class="stack-grid">
+                <li data-tip="Python"><img src="https://cdn.simpleicons.org/python/ffffff" alt="Python" data-brand="python"></li>
+                <li data-tip="PyTorch"><img src="https://cdn.simpleicons.org/pytorch/ffffff" alt="PyTorch" data-brand="pytorch"></li>
+                <li data-tip="TensorFlow"><img src="https://cdn.simpleicons.org/tensorflow/ffffff" alt="TensorFlow" data-brand="tensorflow"></li>
+                <li data-tip="Hugging Face"><img src="https://cdn.simpleicons.org/huggingface/ffffff" alt="Hugging Face" data-brand="huggingface"></li>
+                <li data-tip="LangChain"><img src="https://cdn.simpleicons.org/langchain/ffffff" alt="LangChain" data-brand="langchain"></li>
+                <li data-tip="scikit-learn"><img src="https://cdn.simpleicons.org/scikitlearn/ffffff" alt="scikit-learn" data-brand="scikitlearn"></li>
+                <li data-tip="FastAPI"><img src="https://cdn.simpleicons.org/fastapi/ffffff" alt="FastAPI" data-brand="fastapi"></li>
+                <li data-tip="Docker"><img src="https://cdn.simpleicons.org/docker/ffffff" alt="Docker" data-brand="docker"></li>
+                <li data-tip="PostgreSQL"><img src="https://cdn.simpleicons.org/postgresql/ffffff" alt="PostgreSQL" data-brand="postgresql"></li>
             </ul>
-        </div>
-    </nav>
+            <p class="muted small stack-more">+ R, SQL, Java, LangGraph, AWS SageMaker, MySQL, pgvector, Snowflake, Power BI, Tableau, QuickSight</p>
+        </section>
 
-    <section id="header" class="intro-section">
-        <div class="page-layout">
-            <div class="intro-grid">
-                <div class="intro-about-wrap">
-                    <div class="intro-about">
-                        <h2 class="about-heading">Turning data, models, and systems into practical AI products.</h2>
-                        <p>
-                            I work across the full applied AI stack: extracting signal from messy data, building ML and LLM workflows, deploying backend services, and making the results useful for people.
-                        </p>
-                        <div class="capability-grid" aria-label="Applied AI capabilities">
-                            <article class="capability-card">
-                                <i class="fas fa-brain"></i>
-                                <span>Machine Learning</span>
-                            </article>
-                            <article class="capability-card">
-                                <i class="fas fa-robot"></i>
-                                <span>LLM Workflows</span>
-                            </article>
-                            <article class="capability-card">
-                                <i class="fas fa-eye"></i>
-                                <span>Computer Vision</span>
-                            </article>
-                            <article class="capability-card">
-                                <i class="fas fa-database"></i>
-                                <span>Data Systems</span>
-                            </article>
-                            <article class="capability-card">
-                                <i class="fas fa-server"></i>
-                                <span>Backend APIs</span>
-                            </article>
-                            <article class="capability-card">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Analytics</span>
-                            </article>
-                        </div>
-                    </div>
+        <!-- ============ STATS ============ -->
+        <section class="tile t-stats" aria-label="Highlights" aria-live="polite">
+            <p class="label">Highlights</p>
+            <div class="stat-stage">
+                <div class="stat is-active"><strong>99.27<small>%</small></strong><span>LSTM accuracy, molecular comms</span></div>
+                <div class="stat"><strong>24/7</strong><span>Model service uptime with CI/CD on AWS</span></div>
+                <div class="stat"><strong>88<small>+</small></strong><span>BLEU on text-to-SQL chatbot</span></div>
+                <div class="stat"><strong>150<small>K</small></strong><span>URL views mapped to viewers</span></div>
+                <div class="stat"><strong>6.5<small>K</small></strong><span>URLs classified every 12 hours with BERT</span></div>
+            </div>
+            <div class="stat-dots" role="tablist" aria-label="Choose highlight"></div>
+        </section>
+
+        <!-- ============ THEME TOGGLE ============ -->
+        <section class="tile t-toggle" aria-label="Theme">
+            <button class="switch" id="theme-toggle" role="switch" aria-checked="true" aria-label="Dark mode">
+                <span class="knob"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></span>
+            </button>
+        </section>
+
+        <!-- ============ PROJECT: YOUTUBE QA ============ -->
+        <article class="tile t-yt" aria-label="Project: TubeQA">
+            <div class="chat" aria-hidden="true">
+                <div class="chat-bar">
+                    <span class="yt-logo"><i class="fab fa-youtube"></i></span>
+                    <span class="mono chat-url">youtube.com/watch?v=...</span>
+                    <span class="chip mono">pgvector + FTS</span>
                 </div>
-                <div class="intro-primary">
-                    <div class="intro-photo-wrap">
-                        <img src="images/background.JPG" alt="Yash Patel" class="intro-photo">
-                    </div>
-                    <h1 class="intro-name">Yash Patel</h1>
-                    <p class="hero-kicker">Applied AI · ML Systems · Data Products</p>
-                    <p class="intro-summary">
-                        Building intelligent systems with machine learning, NLP, generative AI, computer vision, statistical modeling, and efficient system design.
-                    </p>
+                <div class="chat-log" id="chat-log"></div>
+            </div>
+            <div class="tile-foot">
+                <div>
+                    <p class="label">Project</p>
+                    <h2>TubeQA</h2>
+                    <p class="muted small">Ask questions about YouTube videos in six languages and get answers with clickable timestamps. Retrieval combines pgvector search with Postgres full-text search using reciprocal rank fusion, and it says so when a video doesn't cover the question. I measure it on a hand-labeled eval set with bootstrap confidence intervals and log every request to a Power BI model health report.</p>
+                    <p class="tags"><span>Hybrid RAG</span><span>pgvector</span><span>FastAPI</span><span>LLM eval</span><span>Docker</span><span>Power BI</span></p>
                 </div>
+                <a class="arrow-btn" href="https://github.com/yashpatel301/QA-youtube-videos" target="_blank" rel="noopener" aria-label="View TubeQA on GitHub"><svg><use href="#i-arrow"/></svg></a>
             </div>
-        </div>
-    </section>
+        </article>
 
-    <section id="skills">
-        <div class="skills-layout">
-            <aside class="skills-sidebar">
-                <h2 class="skills-heading">Skill Stack</h2>
-                <nav class="skills-domains" aria-label="Skill areas">
-                    <button type="button" class="skills-domain" data-root="python">
-                        <span class="skills-domain-icon"><i class="fas fa-code"></i></span>
-                        <span class="skills-domain-text">
-                            <strong>Programming</strong>
-                            <span>Python, R, SQL, Java</span>
-                        </span>
-                    </button>
-                    <button type="button" class="skills-domain" data-root="nlp">
-                        <span class="skills-domain-icon"><i class="fas fa-brain"></i></span>
-                        <span class="skills-domain-text">
-                            <strong>ML &amp; AI</strong>
-                            <span>PyTorch, LangChain, Hugging Face</span>
-                        </span>
-                    </button>
-                    <button type="button" class="skills-domain" data-root="docker">
-                        <span class="skills-domain-icon"><i class="fas fa-gears"></i></span>
-                        <span class="skills-domain-text">
-                            <strong>Data &amp; MLOps</strong>
-                            <span>ETL, Docker, AWS, deployment</span>
-                        </span>
-                    </button>
-                    <button type="button" class="skills-domain" data-root="sql">
-                        <span class="skills-domain-icon"><i class="fas fa-chart-pie"></i></span>
-                        <span class="skills-domain-text">
-                            <strong>Databases &amp; BI</strong>
-                            <span>PostgreSQL, Snowflake, Tableau</span>
-                        </span>
-                    </button>
-                </nav>
-            </aside>
-            <div class="skills-main">
-                <div class="skills-explorer-wrap" aria-label="Interactive skill map">
-                    <div class="skills-explorer" id="skills-explorer">
-                        <svg class="skill-lines" id="skill-lines" aria-hidden="true"></svg>
-                        <div class="skill-tree" id="skill-tree"></div>
-                    </div>
-                    <div class="skill-explorer-footer">
-                        <p class="skill-status" id="skill-status" aria-live="polite">Click a skill to start. Work details show up on the right.</p>
-                        <button type="button" class="skill-reset" id="skill-reset" hidden>Reset map</button>
-                    </div>
-                </div>
-                <aside class="skill-proof-panel" id="skill-proof-panel" aria-live="polite">
-                    <div class="skill-proof-placeholder">
-                        <span class="skill-proof-placeholder-icon" aria-hidden="true"><i class="fas fa-route"></i></span>
-                        <h3>Where did I pick this up?</h3>
-                        <p>Click a skill on the map. If it ties to a job, project, or class, you'll see it here.</p>
-                        <ul class="skill-proof-hints">
-                            <li><i class="fas fa-briefcase"></i> Experience</li>
-                            <li><i class="fas fa-folder-open"></i> Projects</li>
-                            <li><i class="fas fa-graduation-cap"></i> Education</li>
-                        </ul>
-                    </div>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience">
-        <div class="page-layout">
-            <header class="page-heading">
-                <h2>Experience</h2>
-                <p class="page-heading-note">Roles across CV, LLMs, data pipelines, and research.</p>
-            </header>
-            <div class="page-body">
-            <div class="timeline">
-                <article class="timeline-item" id="exp-grazen">
-                    <div class="timeline-date">Oct 2025 - Present</div>
-                    <div class="timeline-content">
-                        <h3>Data Scientist</h3>
-                        <h4>Grazen AI, Bay Area, California</h4>
-                        <ul>
-                            <li>Object detection, vision LMs, and OCR: data prep, fine-tuning, deployment.</li>
-                            <li>FastAPI SaaS backend, Docker, RTSP/RTMP streaming, LLM agentic workflows.</li>
-                        </ul>
-                    </div>
-                    <div class="exp-stack">
-                        <h5>Stack</h5>
-                        <div class="exp-stack-icons">
-                            <span><i class="fas fa-eye"></i>CV</span>
-                            <span><i class="fas fa-file-lines"></i>OCR</span>
-                            <span><i class="fas fa-robot"></i>LLM</span>
-                            <span><i class="fas fa-bolt"></i>FastAPI</span>
-                            <span><i class="fab fa-docker"></i>Docker</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="timeline-item" id="exp-orbe360">
-                    <div class="timeline-date">May 2025 - Dec 2025</div>
-                    <div class="timeline-content">
-                        <h3>Data Scientist</h3>
-                        <h4>Orbe360, Bay Area, California</h4>
-                        <ul>
-                            <li>Data pipelines from mined sources and financial doc scraping into PostgreSQL.</li>
-                            <li>Agentic chatbot workflows on ORBE; fine-tuned LLMs for in-house use.</li>
-                        </ul>
-                    </div>
-                    <div class="exp-stack">
-                        <h5>Stack</h5>
-                        <div class="exp-stack-icons">
-                            <span><i class="fas fa-diagram-project"></i>ETL</span>
-                            <span><i class="fas fa-file-invoice"></i>Doc AI</span>
-                            <span><i class="fas fa-robot"></i>LLM</span>
-                            <span><i class="fas fa-comments"></i>Agentic</span>
-                            <span><i class="fas fa-database"></i>PostgreSQL</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="timeline-item" id="exp-iqm-intern">
-                    <div class="timeline-date">Jun 2024 - Aug 2024</div>
-                    <div class="timeline-content">
-                        <h3>Data Intern</h3>
-                        <h4>IQM Corporation, New York, United States</h4>
-                        <ul>
-                            <li>Query resolver chatbot (AWS QuickSight, LangChain) for non-technical users.</li>
-                            <li>88+ BLEU on SQL generation and retrieval.</li>
-                        </ul>
-                    </div>
-                    <div class="exp-stack">
-                        <h5>Stack</h5>
-                        <div class="exp-stack-icons">
-                            <span><i class="fab fa-aws"></i>QuickSight</span>
-                            <span><i class="fas fa-link"></i>LangChain</span>
-                            <span><i class="fas fa-database"></i>SQL</span>
-                            <span><i class="fas fa-chart-column"></i>BLEU</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="timeline-item" id="exp-depaul">
-                    <div class="timeline-date">Apr 2024 - Jun 2024</div>
-                    <div class="timeline-content">
-                        <h3>Research Assistant</h3>
-                        <h4>DePaul University, Illinois, United States</h4>
-                        <ul>
-                            <li>RL-based resource allocation for distributed systems.</li>
-                            <li>Improved throughput for thousands of concurrent connections.</li>
-                        </ul>
-                    </div>
-                    <div class="exp-stack">
-                        <h5>Stack</h5>
-                        <div class="exp-stack-icons">
-                            <span><i class="fas fa-brain"></i>RL</span>
-                            <span><i class="fas fa-network-wired"></i>Distributed</span>
-                            <span><i class="fas fa-gauge-high"></i>Optimization</span>
-                            <span><i class="fab fa-python"></i>Python</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="timeline-item" id="exp-iqm">
-                    <div class="timeline-date">Jan 2022 - Jul 2023</div>
-                    <div class="timeline-content">
-                        <h3>Data Scientist</h3>
-                        <h4>IQM Corporation, Gujarat, India</h4>
-                        <ul>
-                            <li>Cosine similarity to map 100K-150K URL views to viewer IDs.</li>
-                            <li>Keyword APIs + BERT URL classifier (~6.5K URLs / 12h).</li>
-                        </ul>
-                    </div>
-                    <div class="exp-stack">
-                        <h5>Stack</h5>
-                        <div class="exp-stack-icons">
-                            <span><i class="fas fa-bezier-curve"></i>Cosine</span>
-                            <span><i class="fas fa-font"></i>BERT</span>
-                            <span><i class="fas fa-code"></i>APIs</span>
-                            <span><i class="fab fa-python"></i>Python</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="page-layout">
-            <header class="page-heading">
-                <h2>Projects</h2>
-                <p class="page-heading-note">Side builds and research that shaped how I work.</p>
-            </header>
-            <div class="page-body">
-            <div class="project-grid">
-                <article class="project-card" id="proj-youtube-qa">
-                    <img src="images/computer_vision_img.png" alt="YouTube QA System project">
-                    <div class="project-body">
-                        <h3>YouTube QA System</h3>
-                        <p>
-                            Streamlit app: GPT-3.5 + RAG, LangChain tool-calling, FAISS search. Q&A over YouTube transcripts with multilingual support.
-                        </p>
-                        <div class="project-tech">
-                            <span>Streamlit</span>
-                            <span>RAG</span>
-                            <span>LangChain</span>
-                            <span>FAISS</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-card" id="proj-molecular">
-                    <img src="images/molecular_image.png" alt="Molecular Communication project">
-                    <div class="project-body">
-                        <h3>Molecular Communication</h3>
-                        <p>
-                            ANN and LSTM for binary code prediction in fluid medium. 99.27% accuracy (LSTM).
-                        </p>
-                        <div class="project-tech">
-                            <span>LSTM</span>
-                            <span>ANN</span>
-                            <span>Deep Learning</span>
-                            <span>TensorFlow</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="section-actions">
-                <a href="https://github.com/yashpatel301" class="btn btn-secondary" target="_blank" rel="noopener">View More on GitHub</a>
-            </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education">
-        <div class="page-layout">
-            <header class="page-heading">
-                <h2>Education</h2>
-                <p class="page-heading-note">Degrees and certifications.</p>
-            </header>
-            <div class="page-body">
-            <div class="education-grid">
-                <article class="education-card">
-                    <h3>Master of Science in Computer Science</h3>
-                    <h4>DePaul University, Chicago, IL, USA</h4>
-                    <p>Sep 2023 - Mar 2025</p>
-                    <p>ML, AI, Data Mining, Database Systems</p>
-                </article>
-                <article class="education-card">
-                    <h3>Bachelor of Information and Communication Technology</h3>
-                    <h4>Ahmedabad University, Ahmedabad, India</h4>
-                    <p>Aug 2018 - May 2022</p>
-                    <p>ML, Probabilistic Modelling, NLP, Computer Vision, Statistics</p>
-                </article>
-            </div>
-            <div class="certifications">
-                <h3>Certifications</h3>
-                <div class="cert-grid">
-                    <button class="cert-card" type="button" data-cert-image="images/Machine Learning Certificate.png" data-cert-title="Machine Learning - Stanford University" data-cert-source="https://www.coursera.org/account/accomplishments/verify/V2PUWSKWHYXX?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course">
-                        <img src="images/Machine Learning Certificate.png" alt="Machine Learning - Stanford University certificate">
-                        <p>Machine Learning - Stanford University</p>
-                    </button>
-                    <button class="cert-card" type="button" data-cert-image="images/How Google Does ML Certi.png" data-cert-title="How Google Does Machine Learning - Coursera" data-cert-source="https://www.coursera.org/account/accomplishments/verify/A36HWMSYDTH4?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course">
-                        <img src="images/How Google Does ML Certi.png" alt="How Google Does Machine Learning certificate">
-                        <p>How Google Does Machine Learning - Coursera</p>
-                    </button>
-                    <button class="cert-card" type="button" data-cert-image="images/MAD certi.png" data-cert-title="Chatbot Workshop - The MAD" data-cert-source="">
-                        <img src="images/MAD certi.png" alt="Chatbot Workshop - The MAD certificate">
-                        <p>Chatbot Workshop - The MAD</p>
-                    </button>
-                    <button class="cert-card" type="button" data-cert-image="images/Google Cloud Big Data certi.png" data-cert-title="Google Cloud Big Data and ML Fundamentals" data-cert-source="https://www.coursera.org/account/accomplishments/verify/YUYSH4XNAXS3?utm_source=android&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course">
-                        <img src="images/Google Cloud Big Data certi.png" alt="Google Cloud Big Data and Machine Learning Fundamentals certificate">
-                        <p>Google Cloud Big Data and ML Fundamentals</p>
-                    </button>
+        <!-- ============ PROJECT: MOLECULAR ============ -->
+        <article class="tile t-mol" aria-label="Project: Molecular Communication">
+            <div class="mol-text">
+                <p class="label">Project</p>
+                <h2>Molecular Communication</h2>
+                <p class="muted small">Predicting binary codes sent through a fluid medium with ANN and LSTM models. The LSTM reached <b>99.27%</b> accuracy.</p>
+                <div class="mol-foot">
+                    <p class="tags"><span>LSTM</span><span>ANN</span><span>TensorFlow</span></p>
+                    <a class="arrow-btn" href="https://github.com/yashpatel301/Molucular-Communication" target="_blank" rel="noopener" aria-label="View Molecular Communication on GitHub"><svg><use href="#i-arrow"/></svg></a>
                 </div>
             </div>
+            <div class="mol-viz" aria-hidden="true">
+                <canvas id="mol-canvas"></canvas>
+                <span class="mol-tx mono">TX</span>
+                <span class="mol-rx mono">RX → <b id="mol-bits">1 0 1 1</b></span>
             </div>
-        </div>
-    </section>
+        </article>
 
-    <section id="contact">
-        <div class="page-layout">
-            <header class="page-heading">
-                <h2>Contact</h2>
-                <p class="page-heading-note">Email is the best way to reach me.</p>
-            </header>
-            <div class="page-body contact-page-body">
-                <div class="contact-side">
-                <ul class="contact-methods">
-                    <li>
-                        <div class="contact-method contact-method--static" role="group" aria-label="Phone">
-                            <span class="contact-method-icon" aria-hidden="true"><i class="fas fa-phone"></i></span>
-                            <span class="contact-method-meta">
-                                <span class="contact-method-label">Phone</span>
-                                <span class="contact-method-value">+1 (224) 539-6564</span>
-                            </span>
-                            <span class="contact-method-hint">Best reached by email</span>
-                        </div>
-                    </li>
-                    <li>
-                        <a class="contact-method" href="mailto:yasharvindpatel2000@gmail.com">
-                            <span class="contact-method-icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>
-                            <span class="contact-method-meta">
-                                <span class="contact-method-label">Email</span>
-                                <span class="contact-method-value">yasharvindpatel2000@gmail.com</span>
-                            </span>
-                            <span class="contact-method-hint">Compose email</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="contact-method" href="https://www.google.com/maps/search/?api=1&query=Bay+Area%2C+California" target="_blank" rel="noopener">
-                            <span class="contact-method-icon" aria-hidden="true"><i class="fas fa-location-dot"></i></span>
-                            <span class="contact-method-meta">
-                                <span class="contact-method-label">Location</span>
-                                <span class="contact-method-value">Bay Area, California</span>
-                            </span>
-                            <span class="contact-method-hint">Open map <i class="fas fa-external-link-alt" aria-hidden="true"></i></span>
-                        </a>
-                    </li>
+        <!-- ============ PROJECT: REZDIFFRA ETL ============ -->
+        <article class="tile t-etl" aria-label="Project: Rezdiffra Market Intelligence">
+            <div class="etl-text">
+                <p class="label">Project</p>
+                <h2>Rezdiffra Market Intelligence</h2>
+                <p class="muted small">
+                    A pipeline that collects public data on Rezdiffra, a new MASH drug, from openFDA, DailyMed, CMS Part D,
+                    Medicaid, FAERS and ClinicalTrials.gov, and loads it into PostgreSQL for Looker Studio and Tableau dashboards.
+                    Each number keeps its source and reporting period, so a half-year Medicare figure is never shown as a national patient count.
+                </p>
+                <p class="tags"><span>Python</span><span>PostgreSQL</span><span>Docker</span><span>Looker Studio</span><span>Tableau</span></p>
+            </div>
+            <div class="etl-side">
+                <div class="pipe" aria-hidden="true">
+                    <div class="pipe-node"><i class="fas fa-cloud-arrow-down"></i><span>Public APIs</span></div>
+                    <div class="pipe-link"><i></i></div>
+                    <div class="pipe-node"><i class="fas fa-box-archive"></i><span class="mono">raw.*</span></div>
+                    <div class="pipe-link"><i></i></div>
+                    <div class="pipe-node"><i class="fas fa-broom"></i><span class="mono">clean.*</span></div>
+                    <div class="pipe-link"><i></i></div>
+                    <div class="pipe-node"><i class="fas fa-chart-simple"></i><span class="mono">kpi_*</span></div>
+                    <div class="pipe-link"><i></i></div>
+                    <div class="pipe-node hot"><i class="fas fa-gauge-high"></i><span>Dashboards</span></div>
+                </div>
+                <ul class="fresh mono" aria-label="Freshness classes">
+                    <li><span class="fd live"></span>Live (label, NDC, trials)</li>
+                    <li><span class="fd recent"></span>Periodic (Part D, Medicaid, FAERS)</li>
+                    <li><span class="fd lag"></span>Lagged (annual Part D, geography)</li>
                 </ul>
+            </div>
+            <a class="arrow-btn etl-link" href="https://github.com/yashpatel301/rezdiffra-market-intelligence" target="_blank" rel="noopener" aria-label="View Rezdiffra Market Intelligence on GitHub"><svg><use href="#i-arrow"/></svg></a>
+        </article>
 
-                <div class="contact-social">
-                    <p class="contact-social-label">Online</p>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/yashpatel0301/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><i class="fab fa-linkedin-in"></i><span class="social-name">LinkedIn</span></a>
-                        <a href="https://github.com/yashpatel301" target="_blank" rel="noopener" aria-label="GitHub profile"><i class="fab fa-github"></i><span class="social-name">GitHub</span></a>
-                        <a href="https://www.kaggle.com/yashp301" target="_blank" rel="noopener" aria-label="Kaggle profile"><i class="fab fa-kaggle"></i><span class="social-name">Kaggle</span></a>
-                    </div>
+        <!-- ============ EDUCATION ============ -->
+        <section class="tile t-edu" aria-label="Education">
+            <p class="label">Education</p>
+            <div class="edu-grid">
+                <div class="edu">
+                    <span class="edu-icon"><i class="fas fa-graduation-cap"></i></span>
+                    <strong>MS, Computer Science</strong>
+                    <span class="muted small">DePaul University, Chicago</span>
+                    <span class="mono small dim">2023 - 2025</span>
+                    <span class="muted small">ML, AI, Data Mining, Database Systems</span>
                 </div>
-                </div>
-
-                <div class="contact-form-block">
-                    <h3 class="contact-form-title">Send a message</h3>
-                    <p class="contact-form-desc">Do you think better AI comes from better models or better systems built around imperfect ones?</p>
-                    <form name="submit-to-google-sheet" id="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" name="Name" placeholder="Your name" required autocomplete="name">
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="Email" placeholder="you@example.com" required autocomplete="email">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="Message" rows="5" placeholder="What’s on your mind?" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-contact-submit">Send message</button>
-                    </form>
-                    <div id="form-message"></div>
+                <div class="edu">
+                    <span class="edu-icon"><i class="fas fa-building-columns"></i></span>
+                    <strong>B.Tech, Info &amp; Comm. Tech</strong>
+                    <span class="muted small">Ahmedabad University, India</span>
+                    <span class="mono small dim">2018 - 2022</span>
+                    <span class="muted small">ML, NLP, Computer Vision, Statistics</span>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <div class="page-layout page-layout--footer">
-            <div class="page-heading page-heading--footer" aria-hidden="true"></div>
-            <div class="page-body">
-                <p>© 2026 Yash Patel.</p>
+        <!-- ============ CERTS ============ -->
+        <section class="tile t-certs" aria-label="Certifications">
+            <div class="tile-head">
+                <div>
+                    <p class="label">Certifications</p>
+                    <h2>Certificates</h2>
+                </div>
+                <span class="muted small">Tap to view</span>
             </div>
-        </div>
+            <div class="cert-row">
+                <button class="cert" data-full="images/web/machine-learning-certificate-full.jpg" data-title="Machine Learning, Stanford University" data-source="https://www.coursera.org/account/accomplishments/verify/V2PUWSKWHYXX">
+                    <img src="images/web/machine-learning-certificate.jpg" alt="" loading="lazy"><span>Stanford ML</span>
+                </button>
+                <button class="cert" data-full="images/web/how-google-does-ml-certi-full.jpg" data-title="How Google Does Machine Learning, Coursera" data-source="https://www.coursera.org/account/accomplishments/verify/A36HWMSYDTH4">
+                    <img src="images/web/how-google-does-ml-certi.jpg" alt="" loading="lazy"><span>Google ML</span>
+                </button>
+                <button class="cert" data-full="images/web/google-cloud-big-data-certi-full.jpg" data-title="Google Cloud Big Data and ML Fundamentals" data-source="https://www.coursera.org/account/accomplishments/verify/YUYSH4XNAXS3">
+                    <img src="images/web/google-cloud-big-data-certi.jpg" alt="" loading="lazy"><span>GCP Big Data</span>
+                </button>
+                <button class="cert" data-full="images/web/mad-certi-full.jpg" data-title="Chatbot Workshop, The MAD" data-source="">
+                    <img src="images/web/mad-certi.jpg" alt="" loading="lazy"><span>MAD Chatbot Workshop</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ RESEARCH RADAR ============ -->
+        <section class="tile t-radar" aria-label="Research radar">
+            <div class="tile-head">
+                <div>
+                    <p class="label">Research radar</p>
+                    <h2>What I'm reading</h2>
+                </div>
+                <span class="muted small">Papers I keep going back to</span>
+            </div>
+            <div class="papers">
+                <a class="paper" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">
+                    <span class="paper-tag mono">Agents</span>
+                    <strong>ReAct: Synergizing Reasoning and Acting in Language Models</strong>
+                    <span class="dim small">Yao et al., 2022</span>
+                    <span class="muted small">Most of the agent workflows I build follow this pattern of reasoning first, then calling a tool.</span>
+                </a>
+                <a class="paper" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">
+                    <span class="paper-tag mono">Fine-tuning</span>
+                    <strong>LoRA: Low-Rank Adaptation of Large Language Models</strong>
+                    <span class="dim small">Hu et al., 2021</span>
+                    <span class="muted small">Explains why you can fine-tune a large model by training a small low-rank update instead of every weight.</span>
+                </a>
+                <a class="paper" href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">
+                    <span class="paper-tag mono">Vision</span>
+                    <strong>Segment Anything</strong>
+                    <span class="dim small">Kirillov et al., 2023</span>
+                    <span class="muted small">One model that can segment almost anything from a prompt. Useful background for my vision work.</span>
+                </a>
+                <a class="paper" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">
+                    <span class="paper-tag mono">Retrieval</span>
+                    <strong>Retrieval-Augmented Generation for Knowledge-Intensive NLP</strong>
+                    <span class="dim small">Lewis et al., 2020</span>
+                    <span class="muted small">The core idea behind TubeQA.</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ============ EXPLORING ============ -->
+        <section class="tile t-learn" aria-label="Currently exploring">
+            <div class="learn-text">
+                <p class="label">Currently exploring</p>
+                <h2>Vision language models and agents</h2>
+                <p class="muted">Lately I've been reading about and building systems that can watch a live video feed, understand what's in it and decide what to do next.</p>
+            </div>
+            <div class="orbit" aria-hidden="true">
+                <div class="ring r1"><span><i class="fas fa-eye"></i></span><span><i class="fas fa-robot"></i></span></div>
+                <div class="ring r2"><span><i class="fas fa-database"></i></span><span><i class="fas fa-bolt"></i></span><span><i class="fas fa-file-lines"></i></span></div>
+                <div class="core"><i class="fas fa-brain"></i></div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="tile t-contact" id="contact" aria-label="Contact">
+            <div class="contact-head">
+                <h2>Let's work together</h2>
+                <p class="muted small">Do you think better AI comes from better models or better systems built around imperfect ones? Email is the best way to reach me.</p>
+                <a class="mail-link" href="mailto:yasharvindpatel2000@gmail.com"><i class="fas fa-envelope"></i> yasharvindpatel2000@gmail.com</a>
+            </div>
+            <form id="contact-form" class="contact-form">
+                <div class="row">
+                    <input type="text" name="Name" placeholder="Name" aria-label="Name" required autocomplete="name">
+                    <input type="email" name="Email" placeholder="Email" aria-label="Email" required autocomplete="email">
+                </div>
+                <textarea name="Message" rows="3" placeholder="What's on your mind?" aria-label="Message" required></textarea>
+                <div class="form-foot">
+                    <span id="form-message" class="small" role="status"></span>
+                    <button type="submit" class="arrow-btn arrow-btn--lg" aria-label="Send message"><svg><use href="#i-arrow"/></svg></button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="foot">
+        <span>© 2026 Yash Patel</span>
     </footer>
 
-    <div id="cert-modal" class="cert-modal" aria-hidden="true">
-        <div class="cert-modal-backdrop" data-close-cert-modal></div>
-        <div class="cert-modal-card" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
-            <button class="cert-modal-close" id="cert-modal-close" aria-label="Close certificate preview">
-                <i class="fas fa-times"></i>
-            </button>
-            <img id="cert-modal-image" src="" alt="Certificate preview">
-            <h4 id="cert-modal-title"></h4>
-            <p id="cert-modal-source-line">
-                Source:
-                <a id="cert-modal-source" href="#" target="_blank" rel="noopener"></a>
-                <span id="cert-modal-no-source">Pending</span>
-            </p>
+    <dialog id="cert-modal" class="modal">
+        <button class="modal-close" aria-label="Close" data-close><i class="fas fa-xmark"></i></button>
+        <img id="cert-modal-img" src="" alt="">
+        <div class="modal-meta">
+            <strong id="cert-modal-title"></strong>
+            <a id="cert-modal-source" href="#" target="_blank" rel="noopener">Verify <svg><use href="#i-arrow"/></svg></a>
         </div>
-    </div>
+    </dialog>
 </body>
 </html>
