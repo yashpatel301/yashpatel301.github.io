@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezdiffra Market Intelligence case study | Yash Patel</title>
+    <meta name="description" content="How I built an ETL pipeline that tracks Rezdiffra across nine public federal data feeds, keeping every number tied to the program and period that published it.">
+    <meta property="og:title" content="Rezdiffra Market Intelligence | Yash Patel">
+    <meta property="og:description" content="Nine public federal data feeds, one honest dashboard.">
+    <meta property="og:image" content="../images/web/rezdiffra-dashboard.jpg">
+    <meta name="theme-color" content="#09090b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    </script>
+    <script src="https://kit.fontawesome.com/8b253e31f3.js" crossorigin="anonymous"></script>
+    <script src="../script.js" defer></script>
+    <script src="case.js" defer></script>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header class="cs-top">
+        <a href="../index.html" class="cs-back"><i class="fas fa-arrow-left"></i> Yash Patel</a>
+        <button class="switch switch--sm" id="theme-toggle" role="switch" aria-checked="true" aria-label="Dark mode">
+            <span class="knob"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></span>
+        </button>
+    </header>
+
+    <main class="cs">
+
+        <!-- ============ HERO ============ -->
+        <section class="tile cs-hero span-6">
+            <p class="label">Case study</p>
+            <h1>Rezdiffra Market Intelligence</h1>
+            <p class="cs-lede">
+                Rezdiffra (resmetirom) was approved by the FDA in March 2024 as the first treatment for noncirrhotic MASH, a fatty
+                liver disease, with moderate to advanced liver fibrosis. There is no public number for how many people take it. This pipeline pulls what public data does
+                exist from nine federal feeds, and keeps every figure tied to the program, unit and period that published it.
+            </p>
+            <div class="cs-facts">
+                <div><strong>9</strong><span>public federal data feeds</span></div>
+                <div><strong>22,271</strong><span>Medicare beneficiaries, Jan to Jun 2026</span></div>
+                <div><strong>+57.7%</strong><span>Medicaid prescriptions, Q2 2026 vs Q2 2025</span></div>
+                <div><strong>2,127</strong><span>FDA adverse event reports loaded</span></div>
+            </div>
+            <div class="cs-actions">
+                <a class="btn btn-primary" href="#dashboard"><i class="fas fa-chart-column"></i> See the dashboard</a>
+                <a class="btn btn-ghost" href="https://github.com/yashpatel301/rezdiffra-market-intelligence" target="_blank" rel="noopener"><i class="fab fa-github"></i> View the code</a>
+            </div>
+        </section>
+
+        <!-- ============ META ============ -->
+        <section class="tile span-3">
+            <p class="label">Stack</p>
+            <p class="tags cs-tags"><span>Python</span><span>PostgreSQL</span><span>Docker Compose</span><span>Tableau</span><span>Hyper API</span><span>Looker Studio</span><span>Google Sheets</span><span>pytest</span></p>
+        </section>
+        <section class="tile span-3">
+            <p class="label">Sources</p>
+            <ul class="cs-models">
+                <li><span class="mono">CMS Part D</span><span>Medicare spending, claims, prescribers</span></li>
+                <li><span class="mono">Medicaid SDUD</span><span>prescriptions and reimbursement by state</span></li>
+                <li><span class="mono">openFDA</span><span>FAERS, labels, NDCs, approvals</span></li>
+                <li><span class="mono">DailyMed + CT.gov</span><span>label history, registered trials</span></li>
+            </ul>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section class="tile span-6" id="dashboard">
+            <div class="tile-head">
+                <div>
+                    <p class="label">The dashboard</p>
+                    <h2 class="cs-h2">One page, built in Tableau</h2>
+                </div>
+                <a class="arrow-btn" href="https://public.tableau.com/app/profile/yash.arvindkumar.patel/viz/rezdiffra_overview/Overview" target="_blank" rel="noopener" aria-label="Open on Tableau Public"><svg><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="viz" id="viz">
+                <img src="../images/web/rezdiffra-dashboard.jpg" alt="Rezdiffra market intelligence dashboard: KPI cards, Medicaid prescriptions by quarter, Medicare Part D table, state map, FAERS reports, trials and data freshness" loading="lazy">
+                <button class="btn btn-primary viz-load" id="viz-load" data-src="https://public.tableau.com/views/rezdiffra_overview/Overview?:showVizHome=no&:embed=true&:toolbar=yes&:device=desktop">
+                    <i class="fas fa-hand-pointer"></i> Load the interactive version
+                </button>
+            </div>
+            <p class="muted small cs-note">
+                Seven headline cards, then the charts. Medicare is shown as a table on purpose: 2026 covers six months and 2025 covers twelve,
+                so bars would suggest a trend that isn't there. The workbook is generated by the pipeline itself with Tableau's Hyper API, so
+                every run produces a fresh <span class="mono">.twbx</span> with the data inside.
+            </p>
+        </section>
+
+        <!-- ============ PROBLEM ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">The problem</p>
+            <h2>"How many people are on Rezdiffra?" has no public answer</h2>
+            <div class="cs-split cs-split--even">
+                <div>
+                    <p>
+                        It's the first question anyone asks about a new drug, and no public source answers it. Commercial insurance has
+                        no public feed at all. Medicare reports unique beneficiaries over a span of months. Medicaid reports prescriptions
+                        per quarter. Some patients are in both programs.
+                    </p>
+                    <p>
+                        The easy mistake is to add those up and call it a patient count. The units are different, the periods are
+                        different, and the overlap is unknown. So the pipeline follows one rule: every number keeps its program, its
+                        unit and its reporting period, all the way to the dashboard.
+                    </p>
+                </div>
+                <div class="not-sum" aria-label="Why the numbers can't be added">
+                    <div class="ns-row"><span class="mono">Medicare</span><b>22,271</b><span>beneficiaries, Jan to Jun 2026</span></div>
+                    <div class="ns-plus">+</div>
+                    <div class="ns-row"><span class="mono">Medicaid</span><b>8,766</b><span>prescriptions, Apr to Jun 2026</span></div>
+                    <div class="ns-eq"><span>&ne;</span> a patient count</div>
+                    <p class="dim small">Different units, different periods, overlapping people, and no commercial data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ARCHITECTURE ============ -->
+        <section class="tile span-6">
+            <p class="label">Architecture</p>
+            <h2 class="cs-h2">Raw, clean, then KPIs</h2>
+            <div class="flow-wrap">
+                <ol class="flow">
+                    <li><i class="fas fa-cloud-arrow-down"></i><span>9 public APIs</span></li>
+                    <li><i class="fab fa-python"></i><span>Python jobs</span></li>
+                    <li><i class="fas fa-box-archive"></i><span><b class="mono-b">raw.records</b> payload, kept when it changes</span></li>
+                    <li><i class="fas fa-broom"></i><span><b class="mono-b">clean.*</b> one current row per source key</span></li>
+                    <li><i class="fas fa-calculator"></i><span><b class="mono-b">analytics.kpi_*</b></span></li>
+                    <li class="hot"><i class="fas fa-chart-column"></i><span>Tableau, Looker Studio</span></li>
+                </ol>
+            </div>
+            <p class="muted small cs-note">
+                PostgreSQL is the source of truth and runs in Docker. Every clean row keeps <span class="mono">source</span>,
+                <span class="mono">source_url</span>, <span class="mono">retrieved_at</span> and its reporting period, so any number on
+                the dashboard can be traced back to the exact API response it came from.
+            </p>
+        </section>
+
+        <!-- ============ CHART ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Reading the data</p>
+            <h2>Medicaid prescriptions are still growing, but slowing down</h2>
+            <div class="cs-split">
+                <figure class="qchart">
+                    <figcaption class="qchart-title">Medicaid prescriptions per quarter</figcaption>
+                    <div class="qchart-plot" id="qchart"></div>
+                    <details class="qchart-table">
+                        <summary class="small muted">Show as a table</summary>
+                        <table class="cs-table" id="qchart-table"></table>
+                    </details>
+                </figure>
+                <div>
+                    <p>
+                        Quarter over quarter, prescriptions grew 46% in early 2025, then 31%, 28% and 14%. In 2026 that dropped to
+                        5.5% and then 2.4%. Compared with the same quarter a year earlier, Q2 2026 is still up 57.7%, so it isn't
+                        shrinking. It looks like the launch curve is flattening.
+                    </p>
+                    <p>
+                        The first bar, 135 in Q2 2024, is too low. That was the launch quarter, and part of the national total was
+                        suppressed by CMS. The chart keeps it, but marks it.
+                    </p>
+                    <p>
+                        On the Medicare side, the first six months of 2026 already had more beneficiaries (22,271) than all of 2025
+                        (17,590). That's one of the few comparisons across different period lengths that is safe to make, because the
+                        shorter period is the bigger number.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DECISIONS ============ -->
+        <section class="tile span-3 prose">
+            <p class="label">Decision 1</p>
+            <h2>Only compare periods that match</h2>
+            <p>
+                CMS publishes its quarterly Medicare file as year-to-date spans like <span class="mono">2026 (Q1-Q2)</span> next to
+                <span class="mono">2025 (Q1-Q4)</span>. Put side by side, Medicare spending looks like it fell from $475.8M to $408.1M,
+                but 2026 only covers six months.
+            </p>
+            <p>
+                A small period parser turns every label into a start date, an end date and a month count. Growth is only calculated
+                when the month counts match. Medicaid compares a quarter with the same quarter last year and with the previous
+                quarter. A missing quarter stays missing; it is never filled in.
+            </p>
+        </section>
+        <section class="tile span-3 prose">
+            <p class="label">Decision 2</p>
+            <h2>Suppressed is not zero</h2>
+            <p>
+                To protect privacy, CMS blanks any state cell with fewer than 11 prescriptions, using markers like
+                <span class="mono">*</span> or an empty string. Reading those as zero quietly undercounts every small state.
+            </p>
+            <p>
+                The parser maps all of those markers to null, never 0. Totals come from CMS's national row, which does include the
+                suppressed states, instead of from summing the states that happened to report.
+            </p>
+        </section>
+        <section class="tile span-3 prose">
+            <p class="label">Decision 3</p>
+            <h2>Count the same dollars once</h2>
+            <p>
+                The CMS spending file has one row per manufacturer plus an "Overall" row that already adds them up. Both are stored,
+                because the detail might be useful later, but every KPI reads only "Overall".
+            </p>
+            <p>
+                Same idea for spending in general: Medicare's $408.1M is gross spending at the pharmacy before rebates. It is not
+                Madrigal's revenue, and the dashboard says so.
+            </p>
+        </section>
+        <section class="tile span-3 prose">
+            <p class="label">Decision 4</p>
+            <h2>Label how fresh every number is</h2>
+            <p>
+                The sources update on very different clocks. Labels and trial registrations are close to live. Medicaid and FAERS
+                arrive quarterly. The annual Medicare file lags by about 18 months.
+            </p>
+            <ul class="fresh-legend">
+                <li><span class="fd live"></span><b>Live</b> label, NDC directory, approvals, trials</li>
+                <li><span class="fd recent"></span><b>Periodic</b> quarterly Part D, Medicaid, FAERS</li>
+                <li><span class="fd lag"></span><b>Lagged</b> annual Part D, prescriber geography</li>
+            </ul>
+        </section>
+
+        <!-- ============ BUG ============ -->
+        <section class="tile span-6 prose cs-bug">
+            <p class="label">A bug I caught</p>
+            <h2>Every Medicaid total was doubled</h2>
+            <div class="cs-split">
+                <div>
+                    <p>
+                        The Medicaid file has a row for each state plus a national total row with state code
+                        <span class="mono">XX</span>. My first version summed every row for a quarter, which counted each prescription
+                        twice: once in its state, and again in the national row. Q2 2026 showed 17,279 prescriptions when the real number
+                        was 8,766.
+                    </p>
+                    <p>
+                        Nothing crashed and the numbers looked plausible, which is what made it dangerous. The fix uses the national row
+                        when it's complete, falls back to the sum of reporting states when it isn't, and there's a test so it can't come back.
+                    </p>
+                </div>
+                <div class="bug-compare">
+                    <div><span class="dim small">Before the fix</span><b class="strike">17,279</b></div>
+                    <div><span class="dim small">After the fix</span><b>8,766</b></div>
+                    <p class="dim small">Medicaid prescriptions, Q2 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ENGINEERING ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Engineering details</p>
+            <h2>The parts that don't show up on the dashboard</h2>
+            <ul class="cs-list">
+                <li><b>Finding the drug in Medicaid.</b> Medicaid uses 11 digit NDC codes, while openFDA and DailyMed use hyphenated 10 digit ones. Rezdiffra's 5-3-2 format gets padded to 5-4-2, and the labeler code is used to filter Medicaid.</li>
+                <li><b>Raw snapshots only on change.</b> Each API payload is stored, but a new snapshot is only written when the payload actually changed, so the raw layer stays small and every change has a history.</li>
+                <li><b>Change alerts.</b> Each run compares against the previous clean snapshot. The first load is the baseline and never raises alerts.</li>
+                <li><b>Adverse events read carefully.</b> Headline counts only use FAERS reports where Rezdiffra is the suspect drug, not reports where it was just being taken alongside something else. A report is not a patient, and not proof the drug caused anything.</li>
+                <li><b>No invented prices.</b> The list price file ships empty. A price only appears once it's copied from an official document, so the dashboard shows nothing rather than a guess.</li>
+                <li><b>Tests</b> for period parsing, NDC normalization, KPI math and the exports.</li>
+            </ul>
+        </section>
+
+        <!-- ============ NEXT ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Next steps</p>
+            <h2>Taking it off the laptop</h2>
+            <p>
+                Right now it runs locally. To automate it I'd schedule <span class="mono">python -m rezdiffra run</span>, move Postgres
+                to a hosted instance, and point Tableau Cloud at the <span class="mono">analytics</span> tables with a scheduled extract
+                refresh. Run status and the change log are already stored, so alerting would read from those.
+            </p>
+            <div class="cs-end">
+                <a class="btn btn-ghost" href="../index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+                <a class="btn btn-ghost" href="tubeqa.html">Next: TubeQA <svg class="btn-arrow"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-primary" href="https://github.com/yashpatel301/rezdiffra-market-intelligence" target="_blank" rel="noopener"><i class="fab fa-github"></i> View the code</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="foot">
+        <span>© 2026 Yash Patel</span>
+        <span class="foot-note">Independent project, not affiliated with Madrigal Pharmaceuticals. Built only from public, aggregate government data. Not medical or investment advice.</span>
+    </footer>
+</body>
+</html>

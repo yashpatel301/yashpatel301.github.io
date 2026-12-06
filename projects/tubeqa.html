@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TubeQA case study | Yash Patel</title>
+    <meta name="description" content="How I built TubeQA: multilingual question answering over YouTube videos with hybrid retrieval, refusals, a bootstrapped eval harness and model health monitoring.">
+    <meta property="og:title" content="TubeQA case study | Yash Patel">
+    <meta property="og:description" content="Multilingual RAG over YouTube videos, measured properly.">
+    <meta name="theme-color" content="#09090b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    </script>
+    <script src="https://kit.fontawesome.com/8b253e31f3.js" crossorigin="anonymous"></script>
+    <script src="../script.js" defer></script>
+    <script src="case.js" defer></script>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header class="cs-top">
+        <a href="../index.html" class="cs-back"><i class="fas fa-arrow-left"></i> Yash Patel</a>
+        <button class="switch switch--sm" id="theme-toggle" role="switch" aria-checked="true" aria-label="Dark mode">
+            <span class="knob"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></span>
+        </button>
+    </header>
+
+    <main class="cs">
+
+        <!-- ============ HERO ============ -->
+        <section class="tile cs-hero span-6">
+            <p class="label">Case study</p>
+            <h1>TubeQA</h1>
+            <p class="cs-lede">
+                Ask a question about a YouTube video in English, Spanish, Hindi, French, German or Portuguese, and get an answer
+                in that language with timestamps you can click. If the video doesn't cover the question, TubeQA says so.
+            </p>
+            <div class="cs-facts">
+                <div><strong>6</strong><span>languages</span></div>
+                <div><strong>~100</strong><span>hand-labeled eval questions</span></div>
+                <div><strong>1,000</strong><span>bootstrap resamples per metric</span></div>
+                <div><strong>21</strong><span>days of simulated traffic for monitoring</span></div>
+            </div>
+            <div class="cs-actions">
+                <a class="btn btn-primary" href="https://github.com/yashpatel301/QA-youtube-videos" target="_blank" rel="noopener"><i class="fab fa-github"></i> View the code</a>
+            </div>
+        </section>
+
+        <!-- ============ META ============ -->
+        <section class="tile span-3">
+            <p class="label">Stack</p>
+            <p class="tags cs-tags"><span>Python</span><span>FastAPI</span><span>Streamlit</span><span>PostgreSQL 16</span><span>pgvector</span><span>Docker Compose</span><span>Power BI</span><span>yt-dlp</span></p>
+        </section>
+        <section class="tile span-3">
+            <p class="label">Models</p>
+            <ul class="cs-models">
+                <li><span class="mono">gpt-oss-120b</span><span>answers and summaries</span></li>
+                <li><span class="mono">gpt-oss-20b</span><span>translation, paraphrases, query drafts</span></li>
+                <li><span class="mono">Qwen 27B</span><span>eval judge, from a different model family</span></li>
+                <li><span class="mono">bge-m3</span><span>multilingual embeddings, run locally on CPU</span></li>
+            </ul>
+        </section>
+
+        <!-- ============ PROBLEM ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">The problem</p>
+            <h2>Why a basic RAG chatbot wasn't good enough</h2>
+            <p>
+                My first version of this project was a simple RAG app over transcripts. It worked in demos, but it had three problems
+                I couldn't ignore. It answered confidently even when the retrieved text had nothing to do with the question. Questions
+                in one language about a video in another language did poorly. And I had no way to tell whether a change made it better
+                or worse, because I wasn't measuring anything.
+            </p>
+            <p>
+                So I rebuilt it around those three things: retrieval that holds up across languages, a model that is allowed to say
+                "this video doesn't cover that", and an evaluation setup that tells me whether a difference between two versions is
+                real or just noise.
+            </p>
+        </section>
+
+        <!-- ============ ARCHITECTURE ============ -->
+        <section class="tile span-6">
+            <p class="label">Architecture</p>
+            <h2>Two paths: indexing a video, and answering a question</h2>
+            <div class="flow-wrap">
+                <p class="flow-title mono">Ingest</p>
+                <ol class="flow">
+                    <li><i class="fab fa-youtube"></i><span>YouTube transcript</span></li>
+                    <li><i class="fas fa-scissors"></i><span>60 s windows, 15 s overlap</span></li>
+                    <li><i class="fas fa-vector-square"></i><span>bge-m3 embeddings</span></li>
+                    <li><i class="fas fa-database"></i><span>Postgres + pgvector + full-text index</span></li>
+                </ol>
+                <p class="flow-title mono">Ask</p>
+                <ol class="flow">
+                    <li><i class="fas fa-language"></i><span>Detect language (translate in v1)</span></li>
+                    <li><i class="fas fa-magnifying-glass"></i><span>Dense top 20 + keyword top 20</span></li>
+                    <li><i class="fas fa-code-merge"></i><span>Fuse with RRF, keep top 5</span></li>
+                    <li><i class="fas fa-hand"></i><span>Refuse if similarity &lt; 0.40</span></li>
+                    <li><i class="fas fa-comment-dots"></i><span>LLM answer as JSON with citations</span></li>
+                    <li class="hot"><i class="fas fa-chart-line"></i><span>Log to Postgres for Power BI</span></li>
+                </ol>
+            </div>
+            <p class="muted small cs-note">Streamlit talks to FastAPI over HTTP only, so the UI could be swapped without touching the pipeline. Everything runs locally with Docker Compose.</p>
+        </section>
+
+        <!-- ============ DECISION 1: CHUNKING ============ -->
+        <section class="tile span-3 prose">
+            <p class="label">Decision 1</p>
+            <h2>Chunk by time, not by tokens</h2>
+            <p>
+                Every answer has to point at a moment in the video, so chunks are 60 second windows of the transcript instead of
+                fixed token counts. A chunk's start and end time become the citation.
+            </p>
+            <p>
+                The 15 second overlap is there because speakers don't stop explaining at window boundaries. Without it, an
+                explanation that starts at 0:58 gets split in half and neither chunk retrieves well.
+            </p>
+        </section>
+
+        <!-- ============ DECISION 2: REFUSAL ============ -->
+        <section class="tile span-3 prose">
+            <p class="label">Decision 2</p>
+            <h2>Let the model say "not covered"</h2>
+            <p>
+                If the best dense match scores below 0.40 cosine similarity, TubeQA declines instead of answering. The Ask page then
+                offers to search YouTube for videos that do cover the question.
+            </p>
+            <p>
+                The threshold is a trade-off. Set it too high and it refuses questions it could answer. Set it too low and it
+                makes things up. That's why about 15 of the eval questions are deliberately unanswerable, and refusal accuracy
+                is tracked as its own metric.
+            </p>
+        </section>
+
+        <!-- ============ DECISION 3: HYBRID + RRF ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Decision 3</p>
+            <h2>Hybrid retrieval, fused by rank instead of score</h2>
+            <div class="cs-split">
+                <div>
+                    <p>
+                        Dense search with bge-m3 is good at meaning. It matches paraphrases, and because bge-m3 maps languages into a
+                        shared space, a Hindi question can find an English passage. It's weaker on exact terms like names, numbers
+                        and jargon. Postgres full-text search is the opposite. So I run both and merge the results.
+                    </p>
+                    <p>
+                        The tricky part is merging. Cosine similarity and Postgres <span class="mono">ts_rank</span> live on
+                        different scales, so adding them up means one silently dominates. Reciprocal rank fusion ignores the raw
+                        scores and only uses each chunk's rank in each list:
+                    </p>
+                    <p class="formula">score(d) = <span class="big">&Sigma;</span><sub>lists</sub> 1 / (k + rank(d))</p>
+                    <p>
+                        A chunk that shows up near the top of both lists beats one that is first in only one list. The constant
+                        <span class="mono">k</span> controls how much the very top ranks matter. TubeQA uses
+                        <span class="mono">k = 60</span>, the value from the original RRF paper. Try changing it.
+                    </p>
+                </div>
+                <div class="rrf" id="rrf">
+                    <div class="rrf-lists">
+                        <div><p class="mono rrf-h">Dense</p><ol id="rrf-dense"></ol></div>
+                        <div><p class="mono rrf-h">Keyword</p><ol id="rrf-kw"></ol></div>
+                    </div>
+                    <label class="rrf-k">
+                        <span class="mono">k = <b id="rrf-kval">60</b></span>
+                        <input type="range" id="rrf-slider" min="1" max="100" value="60" aria-label="RRF constant k">
+                    </label>
+                    <p class="mono rrf-h">Fused top 5</p>
+                    <ol class="rrf-out" id="rrf-out"></ol>
+                    <p class="dim small">Example lists, not real retrieval output.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DECISION 4: V1 vs V2 ============ -->
+        <section class="tile span-3 prose">
+            <p class="label">Decision 4</p>
+            <h2>Translate first, or retrieve directly?</h2>
+            <p>
+                There are two ways to handle a question in another language. <b>v1</b> translates the question to English with
+                the smaller model, then retrieves. <b>v2</b> skips translation and relies on bge-m3's multilingual embeddings.
+            </p>
+            <p>
+                Both configs are identical except for that one flag, so comparing them is a clean ablation. Translation adds a model
+                call and can lose nuance. Direct retrieval depends on how well the embedding space lines up across languages. I'd
+                rather measure that than guess.
+            </p>
+        </section>
+
+        <!-- ============ DECISION 5: JUDGE ============ -->
+        <section class="tile span-3 prose">
+            <p class="label">Decision 5</p>
+            <h2>A judge from a different model family</h2>
+            <p>
+                Answer accuracy is graded by an LLM judge. LLMs tend to rate text from their own family more kindly, so the judge is
+                a Qwen model while the answers come from gpt-oss.
+            </p>
+            <p>
+                The judge still has to earn trust. I check it against my own labels with Cohen's kappa, which corrects raw
+                agreement for agreement you'd get by chance:
+            </p>
+            <p class="formula">&kappa; = (p<sub>o</sub> &minus; p<sub>e</sub>) / (1 &minus; p<sub>e</sub>)</p>
+        </section>
+
+        <!-- ============ EVALUATION ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Evaluation</p>
+            <h2>What gets measured</h2>
+            <div class="cs-split cs-split--even">
+                <div>
+                    <table class="cs-table">
+                        <thead><tr><th>Metric</th><th>What it checks</th></tr></thead>
+                        <tbody>
+                            <tr><td>Recall@5</td><td>Is the gold time range in the top 5 chunks?</td></tr>
+                            <tr><td>MRR</td><td>1 / rank of the first correct chunk, so rank 1 beats rank 4</td></tr>
+                            <tr><td>Timestamp hit</td><td>Does a citation land within 30 s of the gold range?</td></tr>
+                            <tr><td>Refusal accuracy</td><td>Did it decline exactly the unanswerable questions?</td></tr>
+                            <tr><td>Answer accuracy</td><td>Is the answer correct, according to the judge?</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="cs-mix">
+                        <div style="--w:60" class="m1"><span>~60 same language</span></div>
+                        <div style="--w:25" class="m2"><span>~25 cross language</span></div>
+                        <div style="--w:15" class="m3"><span>~15 unanswerable</span></div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Why bootstrap confidence intervals</h3>
+                    <p>
+                        With about 100 questions, one question is worth a full percentage point. If v2 beats v1 by 3 points, that
+                        could easily be noise. So every metric comes with a 95% interval from 1,000 bootstrap resamples of the
+                        question set.
+                    </p>
+                    <p>
+                        For v1 against v2 I use a <b>paired</b> bootstrap. Both versions answer the same questions, so I resample the
+                        per-question differences instead of the two scores separately. That removes the variance from some
+                        questions simply being harder than others, and gives a much tighter answer to "is v2 actually better?"
+                    </p>
+                    <p>Every result is also broken down by question language against video language, which is where cross-lingual problems show up.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MONITORING ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Monitoring</p>
+            <h2>Would I notice if it broke?</h2>
+            <div class="cs-split">
+                <div>
+                    <p>
+                        Every request is logged to Postgres with its config version, latency, token cost, whether it refused, a
+                        judge score and any thumbs up or down. A Power BI "Model Health" report reads from views on top of that:
+                        an overview with a daily accuracy trend, v1 against v2 with error bars, a language pair matrix, and a
+                        failures page that drills down to the question, answer and cited chunks.
+                    </p>
+                    <p>
+                        To test the report, I wrote a script that backfills 21 days of traffic. It runs v1 for 10 days, switches to
+                        v2 on day 11, and on days 15 to 17 quietly sets <span class="mono">top_k = 1</span>. That's a planted
+                        regression. If the dashboard doesn't make that dip obvious, the dashboard isn't doing its job.
+                    </p>
+                </div>
+                <figure class="cs-chart">
+                    <svg id="health-chart" viewBox="0 0 600 220" role="img" aria-label="Illustration of daily answer accuracy with a dip on days 15 to 17"></svg>
+                    <figcaption class="dim small">Illustration of the shape the report should show, not measured data.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ PRODUCT ============ -->
+        <section class="tile span-3 prose">
+            <p class="label">Product</p>
+            <h2>Projects</h2>
+            <p>
+                A project is a library of videos with its own instructions: who you are, what to focus on, how long answers should be.
+                Those instructions go into the answer prompt. A video is indexed once and can belong to several projects, and
+                project-wide answers cite which video and which moment they came from.
+            </p>
+        </section>
+        <section class="tile span-3 prose">
+            <p class="label">Product</p>
+            <h2>Discover</h2>
+            <p>
+                Type a learning goal, like "how does backpropagation work, with a worked example". The smaller model turns it into two
+                YouTube searches, yt-dlp runs them without an API key, and only videos with usable caption tracks are shown. Pick the
+                ones you want and they get indexed into the project.
+            </p>
+        </section>
+
+        <!-- ============ ENGINEERING ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Engineering details</p>
+            <h2>The parts that don't show up in a demo</h2>
+            <ul class="cs-list">
+                <li><b>Offline tests.</b> A <span class="mono">test_fake</span> config swaps in deterministic fake embeddings and a fake LLM, so chunking, RRF, metrics and an API happy path all run without an API key.</li>
+                <li><b>Idempotent migrations</b> that run on API start, so a fresh <span class="mono">make up</span> always lands on the right schema.</li>
+                <li><b>Rate limits.</b> Groq's free tier allows 8,000 tokens a minute, and a question uses about 1,500. The eval, draft and simulate jobs wait out the limit instead of failing halfway.</li>
+                <li><b>Cost tracking.</b> Each request stores its token cost, so cost per answer sits next to accuracy in the report.</li>
+                <li><b>Eval drafting.</b> An LLM drafts candidate eval questions, and I review every one by hand before it goes into the set.</li>
+            </ul>
+        </section>
+
+        <!-- ============ LIMITS ============ -->
+        <section class="tile span-6 prose">
+            <p class="label">Limitations</p>
+            <h2>What it doesn't do yet</h2>
+            <ul class="cs-list">
+                <li>The eval set is small, around 100 questions, and the monitoring traffic is simulated.</li>
+                <li>YouTube blocks transcript requests from many cloud IPs, so there's a subtitle upload fallback.</li>
+                <li>No user accounts, rate limiting, playlists, streaming responses or hosted deployment yet.</li>
+            </ul>
+            <div class="cs-end">
+                <a class="btn btn-ghost" href="../index.html"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+                <a class="btn btn-ghost" href="rezdiffra.html">Next: Rezdiffra <svg class="btn-arrow"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn-primary" href="https://github.com/yashpatel301/QA-youtube-videos" target="_blank" rel="noopener"><i class="fab fa-github"></i> View the code</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="foot">
+        <span>© 2026 Yash Patel</span>
+    </footer>
+</body>
+</html>

@@ -51,6 +51,7 @@ function initSpotlight() {
 /* ---------- theme ---------- */
 function initTheme() {
     const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
     const root = document.documentElement;
     const meta = document.querySelector('meta[name="theme-color"]');
     const sync = () => {
@@ -69,6 +70,7 @@ function initTheme() {
 /* ---------- Bay Area clock ---------- */
 function initClock() {
     const el = document.getElementById('clock');
+    if (!el) return;
     const fmt = new Intl.DateTimeFormat('en-US', {
         hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'America/Los_Angeles'
     });
@@ -85,6 +87,7 @@ function initClock() {
 function initStats() {
     const stats = [...document.querySelectorAll('.stat')];
     const dots = document.querySelector('.stat-dots');
+    if (!dots) return;
     let i = 0, timer;
     stats.forEach((_, n) => {
         const b = document.createElement('button');
@@ -142,6 +145,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* ---------- RAG chat demo ---------- */
 function initChat() {
     const log = document.getElementById('chat-log');
+    if (!log) return;
     const convo = [
         ['How does backprop use the chain rule?', 'It starts at the loss and works backward, multiplying the local gradient at each layer.', '08:12'],
         ['¿Qué es la tasa de aprendizaje?', 'Es el tamaño del paso en cada actualización de pesos. Si es muy alta, el entrenamiento no converge.', '14:37'],
@@ -177,6 +181,7 @@ function initChat() {
 function initMolecular() {
     const canvas = document.getElementById('mol-canvas');
     const bitsEl = document.getElementById('mol-bits');
+    if (!canvas || !bitsEl) return;
     const ctx = canvas.getContext('2d');
     let w, h, particles = [], bit = 1, t = 0;
 
@@ -268,6 +273,7 @@ function initCerts() {
     const img = document.getElementById('cert-modal-img');
     const title = document.getElementById('cert-modal-title');
     const src = document.getElementById('cert-modal-source');
+    if (!modal) return;
     document.querySelectorAll('.cert').forEach(btn => {
         btn.addEventListener('click', () => {
             img.src = btn.dataset.full;
@@ -287,6 +293,7 @@ function initCerts() {
 function initContactForm() {
     const form = document.getElementById('contact-form');
     const message = document.getElementById('form-message');
+    if (!form || !message) return;
     const scriptURL = 'https://script.google.com/macros/s/AKfycbyKCv-36sYD4WW4MP3TCCuD6XFLLmopY_Sy5MdyNy-qCyuRi8ZVhIYCT-NJqRHK3tbpHQ/exec';
 
     form.addEventListener('submit', async e => {
@@ -300,7 +307,12 @@ function initContactForm() {
             form.reset();
             show('Sent. Thanks for reaching out!', 'success');
         } catch {
-            show('That didn\'t go through. Please email me instead.', 'error');
+            const d = new FormData(form);
+            const mail = 'mailto:yasharvindpatel2000@gmail.com'
+                + '?subject=' + encodeURIComponent('Hello from ' + (d.get('Name') || 'your portfolio'))
+                + '&body=' + encodeURIComponent(d.get('Message') || '');
+            message.innerHTML = 'That didn\'t go through. <a href="' + mail + '">Send it by email instead</a>.';
+            message.className = 'small error';
         } finally {
             button.disabled = false;
         }
