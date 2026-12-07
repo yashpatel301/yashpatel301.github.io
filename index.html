@@ -39,10 +39,9 @@
                 <h1 class="intro-title" id="intro-title">I build AI systems, <span class="soft">from the data pipeline to the deployed model.</span></h1>
                 <p class="muted intro-copy">
                     I like knowing where my data comes from, why a model works, and how it holds up once it's in production.
-                    That has meant retrieval and agents over text, computer vision, classic ML on messy tables,
+                    That has meant LLM agents with tool calling, retrieval over text, computer vision and OCR, classic ML on messy tables,
                     and the APIs, CI/CD and monitoring that keep all of it running.
                 </p>
-                <p class="areas mono" aria-label="Areas I work in">LLMs &amp; RAG · Agents · Multimodal / VLMs · Computer vision · Machine learning · Reinforcement learning · Data &amp; ML engineering</p>
                 <div class="intro-actions">
                     <a href="#work" class="btn btn-primary">View my work <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
                     <a href="Yash_Arvindkumar_Patel-Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Resume <span class="sr-only">(PDF, opens in a new tab)</span></a>
@@ -154,14 +153,16 @@
             <div class="bento g-exp">
                 <article class="tile t-now" aria-labelledby="now-h">
                     <p class="label"><span class="live-dot" aria-hidden="true"></span> Current role</p>
-                    <h3 id="now-h">Data Scientist · Grazen AI</h3>
+                    <h3 id="now-h">Data Scientist (AI Platform) · Grazen AI</h3>
                     <p class="mono small dim">Oct 2025 – Present · Bay Area</p>
                     <ul class="bullets">
-                        <li>Lead the object detection (SAM3, RF-DETR), vision-language model and OCR pipelines, from data collection and fine-tuning with Hugging Face Transformers to deployment on AWS. Detection accuracy went up and inference latency came down.</li>
-                        <li>Built the FastAPI SaaS backend in Docker with RTSP/RTMP streaming and an LLM agent system, and set up CI/CD on AWS for 24/7 availability and faster deploys.</li>
-                        <li>Added logging, monitoring and alerting for the deployed models, so inference performance and system health are visible in real time.</li>
+                        <li>Built the platform's LLM copilot, a chat assistant served through FastAPI that uses tool calling to work with platform APIs and MCP tools. Improved its response accuracy by 34%.</li>
+                        <li>Contributed to the platform architecture, including live streaming, inference services and the FastAPI backend. Deployed services on AWS with Docker and CI/CD, with logging, monitoring and alerting to keep them running around the clock.</li>
+                        <li>Converted core platform endpoints into authenticated MCP tools, so the copilot and external agents can call warehouse functions directly.</li>
+                        <li>Benchmarked seven OCR approaches, from Tesseract and PaddleOCR to self-hosted vision models and multimodal LLMs, on accuracy, latency and cost, then shipped a hybrid pipeline that combines traditional OCR with multimodal LLMs.</li>
+                        <li>Worked on detection and segmentation models (RF-DETR, SAM3) and VLM pipelines, from data collection and fine-tuning through deployment on AWS.</li>
                     </ul>
-                    <p class="tags"><span>Computer vision</span><span>VLM</span><span>OCR</span><span>LLM agents</span><span>FastAPI</span><span>AWS</span><span>CI/CD</span></p>
+                    <p class="tags"><span>LLM copilot</span><span>Tool calling</span><span>MCP</span><span>OCR</span><span>RF-DETR</span><span>SAM3</span><span>VLM</span><span>FastAPI</span><span>AWS</span></p>
                 </article>
 
                 <section class="tile t-prev" aria-labelledby="prev-h">
@@ -177,9 +178,8 @@
                             </h4>
                             <div class="role-body" id="role-orbe"><div>
                                 <ul class="bullets">
-                                    <li>Built Python pipelines that pulled mined sources and scraped financial documents into PostgreSQL, giving analytics faster access to the data.</li>
-                                    <li>Built agent chatbot workflows on the ORBE platform and fine-tuned LLMs with TensorFlow, shipped through CI/CD. Answers to user queries got more accurate.</li>
-                                    <li>Designed ingestion with schema enforcement and transformation checks, so the data feeding LLM fine-tuning stayed clean and traceable.</li>
+                                    <li>Built agentic chatbot workflows on the ORBE platform. Fine-tuned an in-house LLM and deployed it through CI/CD, improving the accuracy of responses to user queries.</li>
+                                    <li>Developed Python pipelines to scrape financial documents and load them into PostgreSQL, with schema enforcement and validation checks to keep the data clean for analytics and LLM fine-tuning.</li>
                                 </ul>
                             </div></div>
                         </li>
@@ -193,8 +193,8 @@
                             </h4>
                             <div class="role-body" id="role-iqm-us"><div>
                                 <ul class="bullets">
-                                    <li>Built a text-to-SQL chatbot with LangChain on AWS QuickSight so non-technical teams could ask questions of the database.</li>
-                                    <li>Reached 88+ BLEU on SQL generation and database retrieval.</li>
+                                    <li>Built a chatbot on AWS QuickSight with LangChain that converts questions written in plain English into SQL, so nontechnical teams can query databases on their own.</li>
+                                    <li>Reached a BLEU score above 88 on SQL generation.</li>
                                 </ul>
                             </div></div>
                         </li>
@@ -208,8 +208,7 @@
                             </h4>
                             <div class="role-body" id="role-depaul"><div>
                                 <ul class="bullets">
-                                    <li>Used a reinforcement learning model to improve how computation tasks get allocated across distributed networks.</li>
-                                    <li>Made processing times more reliable for thousands of concurrent connections.</li>
+                                    <li>Developed a reinforcement learning model to allocate compute tasks across distributed networks, improving processing time estimates for thousands of concurrent connections.</li>
                                 </ul>
                             </div></div>
                         </li>
@@ -223,8 +222,8 @@
                             </h4>
                             <div class="role-body" id="role-iqm-in"><div>
                                 <ul class="bullets">
-                                    <li>Mapped 100K to 150K URL views to viewer IDs using cosine similarity.</li>
-                                    <li>Built keyword APIs and a BERT URL classifier that handled about 6.5K URLs every 12 hours.</li>
+                                    <li>Matched 100K to 150K URL views to likely viewer IDs using cosine similarity, improving audience attribution accuracy.</li>
+                                    <li>Built keyword extraction APIs and a BERT classifier that categorizes URLs, automatically labeling about 6,500 URLs every 12 hours.</li>
                                 </ul>
                             </div></div>
                         </li>
@@ -242,20 +241,24 @@
             <div class="bento g-skills">
                 <div class="tile t-cap">
                     <div class="cap">
-                        <h3>Machine learning</h3>
-                        <p class="cap-items">PyTorch · TensorFlow · scikit-learn · Hugging Face Transformers</p>
+                        <h3>Machine learning &amp; vision</h3>
+                        <p class="cap-items">PyTorch · TensorFlow · scikit-learn · Hugging Face Transformers · RF-DETR · SAM · PaddleOCR · Tesseract</p>
                     </div>
                     <div class="cap">
                         <h3>Generative AI</h3>
-                        <p class="cap-items">LLMs · RAG · Agents · VLMs · LangChain · LangGraph · LLM evaluation</p>
+                        <p class="cap-items">LLMs · RAG · Agents · Tool calling · MCP · VLMs · LangChain · LangGraph · LLM evaluation</p>
                     </div>
                     <div class="cap">
                         <h3>Data</h3>
-                        <p class="cap-items">Python · SQL · R · PostgreSQL · pgvector · Snowflake · Tableau · Power BI</p>
+                        <p class="cap-items">Python · SQL · R · Pandas · PostgreSQL · pgvector · FAISS · Snowflake · Tableau · Power BI</p>
                     </div>
                     <div class="cap">
                         <h3>Engineering</h3>
-                        <p class="cap-items">FastAPI · Docker · AWS (SageMaker) · CI/CD · Monitoring</p>
+                        <p class="cap-items">FastAPI · REST APIs · Docker · AWS · CI/CD · Monitoring · pytest · Git</p>
+                    </div>
+                    <div class="cap">
+                        <h3>Statistics</h3>
+                        <p class="cap-items">Hypothesis &amp; A/B testing · Regression · Probability · Confidence intervals</p>
                     </div>
                 </div>
 
@@ -263,8 +266,8 @@
                 <section class="tile t-stats" aria-labelledby="hi-h">
                     <h3 class="label" id="hi-h">Highlights</h3>
                     <div class="stat-lead">
-                        <strong>24/7</strong>
-                        <span>Model service uptime with CI/CD on AWS</span>
+                        <strong>34%</strong>
+                        <span>Better response accuracy for an LLM copilot with tool calling</span>
                     </div>
                     <dl class="stat-list">
                         <div><dt>88+</dt><dd>BLEU on text-to-SQL</dd></div>

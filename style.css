@@ -222,12 +222,11 @@ b { color: var(--text); font-weight: 600; }
 .t-where  { grid-area: where; }
 
 .intro-head { display: flex; flex-direction: column; }
-.intro-name { font-weight: 500; font-size: 1.02rem; }
-.intro-head .muted { font-size: .88rem; }
+.intro-name { font-weight: 600; font-size: clamp(1.25rem, 1.5vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.2; }
+.intro-head .muted { font-size: .95rem; margin-top: 2px; }
 .intro-title { font-size: clamp(1.8rem, 2.9vw, 3.1rem); letter-spacing: -0.035em; line-height: 1.08; margin: auto 0 16px; padding-top: 36px; max-width: 20ch; }
 .soft { color: var(--muted); }
 .intro-copy { max-width: 58ch; font-size: .98rem; }
-.areas { margin-top: 16px; font-size: .78rem; color: var(--dim); max-width: 70ch; line-height: 1.7; }
 .intro-actions { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 
 .t-photo { padding: 0; background: var(--tile-2); }
@@ -409,7 +408,9 @@ html.light .etl-shot:hover img, html.light .etl-shot:focus-visible img { filter:
 .t-cap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 0; }
 .cap { padding: 22px var(--pad); border-color: var(--line); border-style: solid; border-width: 0; }
 .cap:nth-child(odd) { border-right-width: 1px; }
-.cap:nth-child(-n+2) { border-bottom-width: 1px; }
+.cap:not(:nth-last-child(-n+2)) { border-bottom-width: 1px; }
+.cap:last-child:nth-child(odd) { grid-column: 1 / -1; border-right-width: 0; border-top-width: 0; }
+.cap:nth-last-child(2):nth-child(even) { border-bottom-width: 1px; }
 .cap h3 { font-size: .8rem; font-weight: 500; color: var(--accent); letter-spacing: .02em; margin-bottom: 8px; }
 .cap-items { font-size: .98rem; line-height: 1.5; }
 
